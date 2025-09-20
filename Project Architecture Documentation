@@ -1,0 +1,199 @@
+📄 Project Architecture Documentation – Advanced Laravel
+Key Differences from a Standard Laravel Installation
+1. Multi-Tenancy Support
+Uses stancl/tenancy (v3.9).
+
+Custom Tenant model extends BaseTenant and includes fields: name, commercial_number, tax_number.
+
+config/tenancy.php includes:
+
+Separate databases for tenants.
+
+Isolated file storage.
+
+Tenant-specific caching.
+
+2. JWT Authentication
+Uses tymon/jwt-auth (v2.2).
+
+User model implements JWTSubject:
+
+getJWTIdentifier()
+
+getJWTCustomClaims()
+
+JWT config in config/jwt.php.
+
+3. Roles and Permissions
+Powered by spatie/laravel-permission (v6.20).
+
+Custom config in config/permission.php.
+
+4. Media Management
+Handled via spatie/laravel-medialibrary (v11.13).
+
+Configuration in config/media-library.php.
+
+5. Routing Structure
+Tenant routing is organized in:
+
+routes/tenant.php
+
+routes/v1/tenant.php
+
+Middleware used: InitializeTenancyByRequestData.
+
+6. Docker Support
+Included files:
+
+Dockerfile
+
+docker-compose.yml
+
+docker/ directory for additional configs.
+
+7. Application Structure Enhancements
+Enums folder leverages PHP 8.2 enums.
+
+Built with Laravel 12 and requires PHP 8.2+.
+
+8. Developer Commands
+Custom commands in composer.json:
+
+dev: runs the server, queue, and Vite together.
+
+test: cleans config and runs tests.
+php unit test
+
+9. API Versioning
+Handled via routes/v1/.
+
+10. Database Configuration
+Separation between central DB and tenant DBs.
+
+Connections are configured independently in config/database.php.
+
+11. Repository Design Pattern
+Business logic is separated via Service and Repository layers.
+
+Promotes maintainability, scalability, and unit testing readiness.
+
+12. SOLID Principles Compliance
+This project follows the SOLID principles for clean, extensible, and testable code.
+
+✅ S - Single Responsibility Principle
+A class should only have one reason to change.
+
+✅ O - Open/Closed Principle
+Software entities should be open for extension, but closed for modification.
+
+✅ L - Liskov Substitution Principle
+Subtypes should be substitutable for their base types without breaking functionality.
+
+✅ I - Interface Segregation Principle
+Clients should not be forced to depend on interfaces they do not use.
+
+✅ D - Dependency Inversion Principle
+High-level modules should depend on abstractions, not on low-level modules.
+
+============================================================================================
+📄 توثيق هيكل المشروع – Laravel متقدم
+الفروقات الجوهرية بين المشروع الحالي ومشروع Laravel القياسي
+1. نظام تعدد المستأجرين (Multi-Tenancy)
+استخدام مكتبة stancl/tenancy (الإصدار 3.9) لتطبيق تعدد المستأجرين.
+
+نموذج Tenant مخصص يرث من BaseTenant ويحتوي على حقول إضافية: name, commercial_number, tax_number.
+
+ملف الإعداد config/tenancy.php يحتوي على إعدادات:
+
+قواعد بيانات منفصلة لكل مستأجر.
+
+نظام ملفات منفصل.
+
+ذاكرة تخزين مؤقت منفصلة.
+
+2. نظام المصادقة JWT
+استخدام مكتبة tymon/jwt-auth (الإصدار 2.2) بدلاً من المصادقة التقليدية.
+
+نموذج User ينفذ واجهة JWTSubject مع:
+
+getJWTIdentifier()
+
+getJWTCustomClaims()
+
+إعداد خاص في config/jwt.php.
+
+3. إدارة الصلاحيات والأدوار
+استخدام مكتبة spatie/laravel-permission (الإصدار 6.20).
+
+ملف إعداد مخصص في config/permission.php.
+
+4. إدارة الوسائط
+استخدام مكتبة spatie/laravel-medialibrary (الإصدار 11.13).
+
+إعداد خاص في config/media-library.php.
+
+5. هيكل التوجيه (Routing)
+تنظيم المسارات كالتالي:
+
+routes/tenant.php لمسارات المستأجر.
+
+routes/v1/tenant.php لإصدار API الأول.
+
+استخدام Middleware: InitializeTenancyByRequestData.
+
+6. دعم Docker
+ملفات التشغيل:
+
+Dockerfile
+
+docker-compose.yml
+
+مجلد docker/ لتكوين إضافي.
+
+7. تنظيم هيكل التطبيق
+استخدام مجلد Enums لتعريف التعدادات عبر PHP 8.2.
+
+التطبيق مبني باستخدام Laravel 12 و PHP 8.2 كحد أدنى.
+
+8. أوامر المطورين
+أوامر مخصصة في composer.json:
+
+dev: لتشغيل السيرفر وQueue وVite.
+
+test: لتنظيف البيئة وتشغيل الاختبارات.
+php unit test
+
+9. دعم تعدد إصدارات الـ API
+المسارات مجمعة تحت routes/v1/.
+
+10. إعدادات قاعدة البيانات
+التمييز بين قاعدة البيانات المركزية وقواعد بيانات المستأجرين.
+
+إعداد مخصص لكل نوع اتصال في config/database.php.
+
+11. استخدام Repository Design Pattern
+جميع العمليات منطقية يتم تنفيذها من خلال طبقة Repository و Service.
+
+هذا يوفر فصل واضح بين منطق الأعمال وقاعدة البيانات.
+
+يسهل اختبار الوحدات (Unit Testing) ويجعل المشروع قابلًا للتوسع بسهولة.
+
+12. الالتزام بمبادئ SOLID
+المشروع يلتزم بمبادئ SOLID الخمسة التي تُعد أساسًا للتصميم البرمجي النظيف:
+
+✅ S - Single Responsibility Principle
+كل كلاس أو دالة يجب أن يكون لها مسؤولية واحدة فقط.
+
+✅ O - Open/Closed Principle
+الوحدات البرمجية يجب أن تكون قابلة للإضافة لا التعديل.
+
+✅ L - Liskov Substitution Principle
+أي كلاس مشتق يجب أن يستطيع استبدال الكلاس الأب دون مشاكل.
+
+✅ I - Interface Segregation Principle
+لا يجب فرض تنفيذ دوال غير مستخدمة داخل الواجهة.
+
+✅ D - Dependency Inversion Principle
+يجب أن تعتمد الطبقات العليا على التجريد وليس على التفاصيل.
+

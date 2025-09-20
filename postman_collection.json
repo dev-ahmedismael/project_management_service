@@ -1,0 +1,1440 @@
+{
+  "info": {
+    "name": "Project Manager API",
+    "description": "Complete API collection for Project Manager application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Vision",
+      "item": [
+        {
+          "name": "Get All Visions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}visions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "visions"]
+            }
+          }
+        },
+        {
+          "name": "Create Vision",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}visions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "visions"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Vision Name in English\",\n        \"ar\": \"اسم الرؤية بالعربي\"\n    },\n    \"description\": {\n        \"en\": \"Vision Description in English\",\n        \"ar\": \"وصف الرؤية بالعربي\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Vision by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}visions/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "visions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Vision",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}visions/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "visions", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Updated Vision Name in English\",\n        \"ar\": \"اسم الرؤية المحدث بالعربي\"\n    },\n    \"description\": {\n        \"en\": \"Updated Vision Description in English\",\n        \"ar\": \"وصف الرؤية المحدث بالعربي\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Vision",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}visions/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "visions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Visions",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}visions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "visions"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Goal",
+      "item": [
+        {
+          "name": "Get All Goals",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}goals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "goals"]
+            }
+          }
+        },
+        {
+          "name": "Create Goal",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}goals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "goals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Goal Name in English\",\n        \"ar\": \"اسم الهدف بالعربي\"\n    },\n    \"vision_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Goal by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}goals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "goals", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Goal",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}goals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "goals", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Updated Goal Name in English\",\n        \"ar\": \"اسم الهدف المحدث بالعربي\"\n    },\n    \"vision_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Goal",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}goals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "goals", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Goals",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}goals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "goals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Management",
+      "item": [
+        {
+          "name": "Get All Managements",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}managements",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "managements"]
+            }
+          }
+        },
+        {
+          "name": "Create Management",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}managements",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "managements"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Management Name in English\",\n        \"ar\": \"اسم الإدارة بالعربي\"\n    },\n    \"user_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Management by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}managements/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "managements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Management",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}managements/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "managements", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Updated Management Name in English\",\n        \"ar\": \"اسم الإدارة المحدث بالعربي\"\n    },\n    \"user_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Management",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}managements/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "managements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Managements",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}managements",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "managements"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Department",
+      "item": [
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}departments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "departments"]
+            }
+          }
+        },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}departments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "departments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Department Name in English\",\n        \"ar\": \"اسم القسم بالعربي\"\n    },\n    \"management_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Department by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}departments/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "departments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}departments/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "departments", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Updated Department Name in English\",\n        \"ar\": \"اسم القسم المحدث بالعربي\"\n    },\n    \"management_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Department",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}departments/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "departments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Departments",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}departments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "departments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Branch",
+      "item": [
+        {
+          "name": "Get All Branches",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}branches",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "branches"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Branches",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}branches/active",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "branches", "active"]
+            }
+          }
+        },
+        {
+          "name": "Create Branch",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}branches",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "branches"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Branch Name in English\",\n        \"ar\": \"اسم الفرع بالعربي\"\n    },\n    \"manager_id\": 1,\n    \"country_id\": 1,\n    \"code\": \"BR001\",\n    \"building_number\": \"123\",\n    \"street\": \"Main Street\",\n    \"district\": \"Downtown\",\n    \"city\": \"Cairo\",\n    \"postal_code\": \"12345\",\n    \"lat\": 30.0444,\n    \"long\": 31.2357,\n    \"dimensions\": \"200x300\",\n    \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Branch by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}branches/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "branches", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Branch",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}branches/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "branches", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Updated Branch Name in English\",\n        \"ar\": \"اسم الفرع المحدث بالعربي\"\n    },\n    \"manager_id\": 1,\n    \"country_id\": 1,\n    \"code\": \"BR001\",\n    \"building_number\": \"123\",\n    \"street\": \"Main Street\",\n    \"district\": \"Downtown\",\n    \"city\": \"Cairo\",\n    \"postal_code\": \"12345\",\n    \"lat\": 30.0444,\n    \"long\": 31.2357,\n    \"dimensions\": \"200x300\",\n    \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Branch",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}branches/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "branches", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Branches",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}branches",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "branches"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "item": [
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}projects",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}projects",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "projects"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Project Name in English\",\n        \"ar\": \"اسم المشروع بالعربي\"\n    },\n    \"owner_id\": 1,\n    \"key\": \"PROJ1\",\n    \"description\": {\n        \"en\": \"Project Description in English\",\n        \"ar\": \"وصف المشروع بالعربي\"\n    },\n    \"start_datetime\": \"2025-08-01 09:00:00\",\n    \"end_datetime\": \"2025-12-31 18:00:00\",\n    \"estimated_datetime\": \"2025-12-15 18:00:00\",\n    \"status\": \"pending\",\n    \"notes\": \"Some notes about the project\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Project by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}projects/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "projects", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}projects/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "projects", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": {\n        \"en\": \"Updated Project Name in English\",\n        \"ar\": \"اسم المشروع المحدث بالعربي\"\n    },\n    \"owner_id\": 1,\n    \"key\": \"PROJ1\",\n    \"description\": {\n        \"en\": \"Updated Project Description in English\",\n        \"ar\": \"وصف المشروع المحدث بالعربي\"\n    },\n    \"start_datetime\": \"2025-08-01 09:00:00\",\n    \"end_datetime\": \"2025-12-31 18:00:00\",\n    \"estimated_datetime\": \"2025-12-15 18:00:00\",\n    \"status\": \"approved\",\n    \"notes\": \"Updated notes about the project\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}projects/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "projects", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Projects",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}projects",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "projects"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Status",
+      "item": [
+        {
+          "name": "Get All Statuses",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}statuses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "statuses"]
+            }
+          }
+        },
+        {
+          "name": "Create Status",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}statuses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "statuses"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"project_id\": 1,\n    \"name\": \"To Do\",\n    \"label\": \"todo\",\n    \"order\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Status by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}statuses/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "statuses", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}statuses/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "statuses", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"project_id\": 1,\n    \"name\": \"In Progress\",\n    \"label\": \"in_progress\",\n    \"order\": \"2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Status",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}statuses/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "statuses", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Statuses",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}statuses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "statuses"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint",
+      "item": [
+        {
+          "name": "Get All Sprints",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}sprints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "sprints"]
+            }
+          }
+        },
+        {
+          "name": "Create Sprint",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}sprints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "sprints"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"project_id\": 1,\n    \"name\": \"Sprint 1\",\n    \"start_date\": \"2025-08-01 09:00:00\",\n    \"end_date\": \"2025-08-15 18:00:00\",\n    \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Sprint by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}sprints/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "sprints", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Sprint",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}sprints/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "sprints", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"project_id\": 1,\n    \"name\": \"Sprint 1 - Updated\",\n    \"start_date\": \"2025-08-01 09:00:00\",\n    \"end_date\": \"2025-08-20 18:00:00\",\n    \"status\": \"inactive\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Sprint",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}sprints/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "sprints", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Sprints",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}sprints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "sprints"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "item": [
+        {
+          "name": "Get All Tasks",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}tasks",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks"]
+            }
+          }
+        },
+        {
+          "name": "Get Tasks by Assignee",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}tasks/by-assignee/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks", "by-assignee", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}tasks",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"project_id\": 1,\n    \"status_id\": 1,\n    \"assignee_id\": 1,\n    \"title\": \"Implement login functionality\",\n    \"description\": \"Create login form and authentication logic\",\n    \"type\": \"task\",\n    \"priority\": \"high\",\n    \"assigned_by\": 2,\n    \"start_datetime\": \"2025-08-01 09:00:00\",\n    \"end_datetime\": \"2025-08-07 18:00:00\",\n    \"sprint_ids\": [1]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Task by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}tasks/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}tasks/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"project_id\": 1,\n    \"status_id\": 2,\n    \"assignee_id\": 1,\n    \"title\": \"Implement login functionality - Updated\",\n    \"description\": \"Create login form and authentication logic with validation\",\n    \"type\": \"task\",\n    \"priority\": \"critical\",\n    \"assigned_by\": 2,\n    \"start_datetime\": \"2025-08-01 09:00:00\",\n    \"end_datetime\": \"2025-08-10 18:00:00\",\n    \"sprint_ids\": [1, 2]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}tasks/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Tasks",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}tasks",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorkLog",
+      "item": [
+        {
+          "name": "Get All WorkLogs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}work-logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "work-logs"]
+            }
+          }
+        },
+        {
+          "name": "Create WorkLog",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}work-logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "work-logs"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"task_id\": 1,\n    \"user_id\": 1,\n    \"timesprint\": 120,\n    \"notes\": \"Implemented login form and validation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get WorkLog by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}work-logs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "work-logs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update WorkLog",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}work-logs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "work-logs", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"task_id\": 1,\n    \"user_id\": 1,\n    \"timesprint\": 180,\n    \"notes\": \"Implemented login form, validation, and error handling\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete WorkLog",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}work-logs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "work-logs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete WorkLogs",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}work-logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "work-logs"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Review",
+      "item": [
+        {
+          "name": "Get All Reviews",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}reviews",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews"]
+            }
+          }
+        },
+        {
+          "name": "Get Reviews by Model",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}reviews/by-model?model_type=App\\Models\\Task&model_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews", "by-model"],
+              "query": [
+                {
+                  "key": "model_type",
+                  "value": "App\\Models\\Task"
+                },
+                {
+                  "key": "model_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Reviews by User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}reviews/by-user?user_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews", "by-user"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Average Rating",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}reviews/average-rating?model_type=App\\Models\\Task&model_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews", "average-rating"],
+              "query": [
+                {
+                  "key": "model_type",
+                  "value": "App\\Models\\Task"
+                },
+                {
+                  "key": "model_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Review",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}reviews",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"author\": 1,\n    \"model_type\": \"App\\Models\\Task\",\n    \"model_id\": 1,\n    \"revive\": \"4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Review by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}reviews/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Review",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}reviews/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"author\": 1,\n    \"model_type\": \"App\\Models\\Task\",\n    \"model_id\": 1,\n    \"revive\": \"5\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Review",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}reviews/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Reviews",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}reviews",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "reviews"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comment",
+      "item": [
+        {
+          "name": "Get All Comments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments"]
+            }
+          }
+        },
+        {
+          "name": "Get Comments by Model",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}comments/by-model?model_type=App\\Models\\Task&model_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments", "by-model"],
+              "query": [
+                {
+                  "key": "model_type",
+                  "value": "App\\Models\\Task"
+                },
+                {
+                  "key": "model_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Comments by User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}comments/by-user?user_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments", "by-user"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Comment",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"author\": 1,\n    \"model_type\": \"App\\Models\\Task\",\n    \"model_id\": 1,\n    \"comment\": \"This is a comment on a task\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Comment by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}comments/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Comment",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}comments/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"author\": 1,\n    \"model_type\": \"App\\Models\\Task\",\n    \"model_id\": 1,\n    \"comment\": \"This is an updated comment on a task\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Comment",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}comments/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete Comments",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "comments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ActivityLog",
+      "item": [
+        {
+          "name": "Get All ActivityLogs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}activity-logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs"]
+            }
+          }
+        },
+        {
+          "name": "Get ActivityLogs by Model",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}activity-logs/by-model?model_type=App\\Models\\Task&model_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs", "by-model"],
+              "query": [
+                {
+                  "key": "model_type",
+                  "value": "App\\Models\\Task"
+                },
+                {
+                  "key": "model_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get ActivityLogs by User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}activity-logs/by-user?user_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs", "by-user"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create ActivityLog",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}activity-logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"model_type\": \"App\\Models\\Task\",\n    \"model_id\": 1,\n    \"user_id\": 1,\n    \"action\": {\n        \"en\": \"created\",\n        \"ar\": \"تم الإنشاء\"\n    },\n    \"old_value\": null,\n    \"new_value\": {\n        \"title\": \"New Task\"\n    },\n    \"description\": {\n        \"en\": \"Task was created\",\n        \"ar\": \"تم إنشاء المهمة\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get ActivityLog by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}activity-logs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update ActivityLog",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}activity-logs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"model_type\": \"App\\Models\\Task\",\n    \"model_id\": 1,\n    \"user_id\": 1,\n    \"action\": {\n        \"en\": \"updated\",\n        \"ar\": \"تم التحديث\"\n    },\n    \"old_value\": {\n        \"title\": \"New Task\"\n    },\n    \"new_value\": {\n        \"title\": \"Updated Task\"\n    },\n    \"description\": {\n        \"en\": \"Task was updated\",\n        \"ar\": \"تم تحديث المهمة\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete ActivityLog",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}activity-logs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Batch Delete ActivityLogs",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}activity-logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activity-logs"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

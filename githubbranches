@@ -1,0 +1,30 @@
+1-ahmed_ismail for Ahmed Ismail
+=====================================================================
+2-mustafa_gamel for Mustafa Gamal
+=====================================================================
+3-ahmed_abdelmoeen for Ahmed Abdelmoeen
+=====================================================================
+4-mohamed_ayman for Mohamed Ayman
+=====================================================================
+5-abdo_saad for Abdelrahman Saad
+=====================================================================
+
+we pull from stable branch  and push to your branch
+6-stable for stable (the all devoloper git pull from here every day )
+
+how to do that 
+1- git branch
+2- git checkout  your_branch_name
+3- git pull origin stable
+4- git add .
+5- git commit -m "your commit message"
+6- git push to your branch
+
+=====================================================================
+=====================================================================
+7-staging for testing (its stable branch) No one push to staging branch
+=====================================================================
+8-dev for Development (its stable branch) No one push to dev branch
+=====================================================================
+9-main for Main (its the main branch) No one push to main branch
+=====================================================================

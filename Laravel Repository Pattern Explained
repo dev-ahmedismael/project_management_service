@@ -1,0 +1,261 @@
+🧱 Laravel Repository Pattern Explained (English)
+🎯 Purpose:
+The Repository Pattern separates data access logic from business logic. This makes the code easier to test, maintain, and scale.
+
+🧪 Example: CRUD Operations for a Post Entity
+1. Create the Repository Interface
+php
+نسخ
+تحرير
+// app/Repositories/PostRepositoryInterface.php
+
+namespace App\Repositories;
+
+interface PostRepositoryInterface
+{
+    public function all();
+    public function find($id);
+    public function create(array $data);
+    public function update($id, array $data);
+    public function delete($id);
+}
+2. Create the Repository Class
+php
+نسخ
+تحرير
+// app/Repositories/PostRepository.php
+
+namespace App\Repositories;
+
+use App\Models\Post;
+
+class PostRepository implements PostRepositoryInterface
+{
+    public function all()
+    {
+        return Post::all();
+    }
+
+    public function find($id)
+    {
+        return Post::findOrFail($id);
+    }
+
+    public function create(array $data)
+    {
+        return Post::create($data);
+    }
+
+    public function update($id, array $data)
+    {
+        $post = Post::findOrFail($id);
+        $post->update($data);
+        return $post;
+    }
+
+    public function delete($id)
+    {
+        $post = Post::findOrFail($id);
+        return $post->delete();
+    }
+}
+3. Bind Interface to Implementation in Service Provider
+php
+نسخ
+تحرير
+// app/Providers/RepositoryServiceProvider.php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use App\Repositories\PostRepositoryInterface;
+use App\Repositories\PostRepository;
+
+class RepositoryServiceProvider extends ServiceProvider
+{
+    public function register()
+    {
+        $this->app->bind(PostRepositoryInterface::class, PostRepository::class);
+    }
+}
+Then add RepositoryServiceProvider to the providers array in config/app.php.
+
+4. Use the Repository in the Controller
+php
+نسخ
+تحرير
+// app/Http/Controllers/PostController.php
+
+namespace App\Http\Controllers;
+
+use App\Repositories\PostRepositoryInterface;
+use Illuminate\Http\Request;
+
+class PostController extends Controller
+{
+    protected $postRepo;
+
+    public function __construct(PostRepositoryInterface $postRepo)
+    {
+        $this->postRepo = $postRepo;
+    }
+
+    public function index()
+    {
+        return response()->json($this->postRepo->all());
+    }
+
+    public function show($id)
+    {
+        return response()->json($this->postRepo->find($id));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->only(['title', 'content']);
+        return response()->json($this->postRepo->create($data));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $data = $request->only(['title', 'content']);
+        return response()->json($this->postRepo->update($id, $data));
+    }
+
+    public function destroy($id)
+    {
+        return response()->json(['deleted' => $this->postRepo->delete($id)]);
+    }
+}
+================================================================================================
+🧱 شرح Repository Design Pattern في Laravel
+(Arabic - بالعربية)
+🎯 الهدف:
+يهدف نمط الـ Repository إلى فصل منطق الوصول إلى البيانات (Database Access) عن منطق الأعمال (Business Logic)، مما يسهل اختبار الكود، تنظيمه، وتوسيع المشروع لاحقًا.
+
+🧪 مثال عملي: عمليات CRUD على كيان Post
+1. إنشاء Repository Interface
+php
+نسخ
+تحرير
+// app/Repositories/PostRepositoryInterface.php
+
+namespace App\Repositories;
+
+interface PostRepositoryInterface
+{
+    public function all();
+    public function find($id);
+    public function create(array $data);
+    public function update($id, array $data);
+    public function delete($id);
+}
+2. إنشاء Repository Class
+php
+نسخ
+تحرير
+// app/Repositories/PostRepository.php
+
+namespace App\Repositories;
+
+use App\Models\Post;
+
+class PostRepository implements PostRepositoryInterface
+{
+    public function all()
+    {
+        return Post::all();
+    }
+
+    public function find($id)
+    {
+        return Post::findOrFail($id);
+    }
+
+    public function create(array $data)
+    {
+        return Post::create($data);
+    }
+
+    public function update($id, array $data)
+    {
+        $post = Post::findOrFail($id);
+        $post->update($data);
+        return $post;
+    }
+
+    public function delete($id)
+    {
+        $post = Post::findOrFail($id);
+        return $post->delete();
+    }
+}
+3. تسجيل الـ Binding في Service Provider
+php
+نسخ
+تحرير
+// app/Providers/RepositoryServiceProvider.php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use App\Repositories\PostRepositoryInterface;
+use App\Repositories\PostRepository;
+
+class RepositoryServiceProvider extends ServiceProvider
+{
+    public function register()
+    {
+        $this->app->bind(PostRepositoryInterface::class, PostRepository::class);
+    }
+}
+ثم تضيف RepositoryServiceProvider في config/app.php داخل مصفوفة providers.
+
+4. استخدام الـ Repository داخل الـ Controller
+php
+نسخ
+تحرير
+// app/Http/Controllers/PostController.php
+
+namespace App\Http\Controllers;
+
+use App\Repositories\PostRepositoryInterface;
+use Illuminate\Http\Request;
+
+class PostController extends Controller
+{
+    protected $postRepo;
+
+    public function __construct(PostRepositoryInterface $postRepo)
+    {
+        $this->postRepo = $postRepo;
+    }
+
+    public function index()
+    {
+        return response()->json($this->postRepo->all());
+    }
+
+    public function show($id)
+    {
+        return response()->json($this->postRepo->find($id));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->only(['title', 'content']);
+        return response()->json($this->postRepo->create($data));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $data = $request->only(['title', 'content']);
+        return response()->json($this->postRepo->update($id, $data));
+    }
+
+    public function destroy($id)
+    {
+        return response()->json(['deleted' => $this->postRepo->delete($id)]);
+    }
+}
+================================================================================================
